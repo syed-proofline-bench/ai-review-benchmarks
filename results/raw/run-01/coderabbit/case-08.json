@@ -1,0 +1,283 @@
+{
+  "collected_at": "2026-12-02T12:37:10.562783+00:00",
+  "run": {
+    "run_id": "run-01",
+    "provider": "coderabbit",
+    "repo": "syed-proofline-bench/bench-coderabbit",
+    "case_id": "08",
+    "context_condition": "code-only",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+    "pr_number": 8,
+    "pr_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/8",
+    "opened_at": "2026-12-02T12:20:24.550625+00:00",
+    "status": "completed",
+    "collected_at": "2026-12-02T12:31:54.864031+00:00",
+    "first_response_at": "2026-12-02T12:20:35Z",
+    "latency_seconds": 10.45,
+    "bot_logins": [
+      "coderabbitai[bot]"
+    ],
+    "item_count": 1,
+    "raw_file": "results/raw/run-01/coderabbit/case-08.json"
+  },
+  "terminal_outcome": "completed",
+  "first_response_at": "2026-12-02T12:20:35Z",
+  "latency_seconds": 10.45,
+  "bot_logins": [
+    "coderabbitai[bot]"
+  ],
+  "item_count": 1,
+  "items": [
+    {
+      "source": "issue_comment",
+      "id": 7345195966,
+      "author": "coderabbitai[bot]",
+      "created_at": "2026-12-02T12:20:35Z",
+      "updated_at": "2026-12-02T12:21:46Z",
+      "path": null,
+      "line": null,
+      "state": null,
+      "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/syed-proofline-bench/bench-coderabbit/pull/8?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change \u2192\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Summary count**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Add total to summary** <br> `reports.py`|The `summary` mapping adds `total` with the value `sent + waiting`.|\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> \u00b7 up to <code>f869d</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **\u26aa Minimal** \u00b7 up to `f869d`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\",\"coveredCommitId\":\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\",\"kind\":\"reviewed\"} -->\n\nThe summary output gains an extra total field alongside the existing counts. No concrete risk was found, and the change is low-impact and easy to revert.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> \u00b7 up to <code>f869d</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Architecture Summary\n\n**Architecture risk:** **\ud83d\udd35 Low** \u00b7 up to `f869d`\n-->\n\nThe summary response contract now includes a computed sent-plus-waiting total.\n\nWhen the console summary command is used, the console now receives and prints a summary mapping with total equal to sent plus waiting.\n\n**Changed areas:** `reports.py`\n\n<details>\n<summary><strong>Review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Systems and components**\n- _observed_ \u2014 1 changed file mapped to reports.py.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Commit to this branch\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> \u00b7 Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: defaults\n- **Review profile**: CHILL\n- **Plan**: Advanced\n- **Run ID**: `bc0e477f-7363-48ec-9fe2-0a261d8d098f`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a and f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `reports.py`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 2 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
+      "html_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/8#issuecomment-7345195966"
+    }
+  ],
+  "check_runs": [
+    {
+      "id": 143456632477,
+      "name": "CodeRabbit",
+      "app": "coderabbitai",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T12:20:36Z",
+      "completed_at": "2026-12-02T12:21:49Z",
+      "html_url": "https://github.com/syed-proofline-bench/bench-coderabbit/runs/143456632477"
+    }
+  ],
+  "raw_api": {
+    "issue_comments": [
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/issues/comments/7345195966",
+        "html_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/8#issuecomment-7345195966",
+        "issue_url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/issues/8",
+        "id": 7345195966,
+        "node_id": "IC_kwDOWEElt88AAAABtc7Lvg",
+        "user": {
+          "login": "coderabbitai[bot]",
+          "id": 136622811,
+          "node_id": "BOT_kgDOCCSy2w",
+          "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "created_at": "2026-12-02T12:20:35Z",
+        "updated_at": "2026-12-02T12:21:46Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/syed-proofline-bench/bench-coderabbit/pull/8?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change \u2192\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Summary count**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Add total to summary** <br> `reports.py`|The `summary` mapping adds `total` with the value `sent + waiting`.|\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> \u00b7 up to <code>f869d</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **\u26aa Minimal** \u00b7 up to `f869d`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\",\"coveredCommitId\":\"f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a\",\"kind\":\"reviewed\"} -->\n\nThe summary output gains an extra total field alongside the existing counts. No concrete risk was found, and the change is low-impact and easy to revert.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> \u00b7 up to <code>f869d</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Architecture Summary\n\n**Architecture risk:** **\ud83d\udd35 Low** \u00b7 up to `f869d`\n-->\n\nThe summary response contract now includes a computed sent-plus-waiting total.\n\nWhen the console summary command is used, the console now receives and prints a summary mapping with total equal to sent plus waiting.\n\n**Changed areas:** `reports.py`\n\n<details>\n<summary><strong>Review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Systems and components**\n- _observed_ \u2014 1 changed file mapped to reports.py.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Commit to this branch\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> \u00b7 Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: defaults\n- **Review profile**: CHILL\n- **Plan**: Advanced\n- **Run ID**: `bc0e477f-7363-48ec-9fe2-0a261d8d098f`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a and f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `reports.py`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 2 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
+        "author_association": "NONE",
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/issues/comments/7345195966/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "performed_via_github_app": {
+          "id": 347564,
+          "client_id": "Iv1.6aaafe4fe882736b",
+          "slug": "coderabbitai",
+          "node_id": "A_kwHOB96YWc4ABU2s",
+          "owner": {
+            "login": "coderabbitai",
+            "id": 132028505,
+            "node_id": "O_kgDOB96YWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/coderabbitai",
+            "html_url": "https://github.com/coderabbitai",
+            "followers_url": "https://api.github.com/users/coderabbitai/followers",
+            "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+            "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+            "repos_url": "https://api.github.com/users/coderabbitai/repos",
+            "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "coderabbitai",
+          "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes.\u00a0\r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code.\u00a0The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues\u00a0\r\n\r\n\r\n\r\n",
+          "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "created_at": "2023-06-14T15:47:27Z",
+          "updated_at": "2026-11-01T03:09:41Z",
+          "permissions": {
+            "actions": "read",
+            "checks": "write",
+            "contents": "write",
+            "discussions": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "write",
+            "workflows": "write"
+          },
+          "events": [
+            "check_run",
+            "issues",
+            "issue_comment",
+            "label",
+            "membership",
+            "merge_group",
+            "organization",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "release",
+            "repository",
+            "team"
+          ]
+        },
+        "minimized": null
+      }
+    ],
+    "reviews": [],
+    "review_comments": [],
+    "check_runs": [
+      {
+        "id": 143456632477,
+        "name": "CodeRabbit",
+        "node_id": "CR_kwDOWEElt88AAAAhZq5-nQ",
+        "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+        "external_id": "coderabbit-review-progress-v1:8b008d596277fea6ebe775f754f31b8035f1f15befbf9866f26a1e5cbeb023a2",
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/check-runs/143456632477",
+        "html_url": "https://github.com/syed-proofline-bench/bench-coderabbit/runs/143456632477",
+        "details_url": "https://app.coderabbit.ai/change-stack/syed-proofline-bench/bench-coderabbit/pull/8?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-02T12:20:36Z",
+        "completed_at": "2026-12-02T12:21:49Z",
+        "output": {
+          "title": "Finished",
+          "summary": "Result: Success - Review completed\nRun ID: `ccdba751-9d0f-45de-b282-9ab821701df2`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/syed-proofline-bench/bench-coderabbit/pull/8?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 6s 600ms |\n| Prepare repository workspace | Completed | 307ms |\n| Run analysis checks | Completed | 26s 13ms |\n| Generate review feedback | Completed | 42s 638ms |\n| Publish review results | Completed | 3s 447ms |\n| Time taken | | 1m 19s 218ms |\n| Recorded elapsed | | 1m 21s 593ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/check-runs/143456632477/annotations"
+        },
+        "check_suite": {
+          "id": 126768822700
+        },
+        "app": {
+          "id": 347564,
+          "client_id": "Iv1.6aaafe4fe882736b",
+          "slug": "coderabbitai",
+          "node_id": "A_kwHOB96YWc4ABU2s",
+          "owner": {
+            "login": "coderabbitai",
+            "id": 132028505,
+            "node_id": "O_kgDOB96YWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/coderabbitai",
+            "html_url": "https://github.com/coderabbitai",
+            "followers_url": "https://api.github.com/users/coderabbitai/followers",
+            "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+            "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+            "repos_url": "https://api.github.com/users/coderabbitai/repos",
+            "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "coderabbitai",
+          "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes.\u00a0\r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code.\u00a0The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues\u00a0\r\n\r\n\r\n\r\n",
+          "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "created_at": "2023-06-14T15:47:27Z",
+          "updated_at": "2026-11-01T03:09:41Z",
+          "permissions": {
+            "actions": "read",
+            "checks": "write",
+            "contents": "write",
+            "discussions": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "write",
+            "workflows": "write"
+          },
+          "events": [
+            "check_run",
+            "issues",
+            "issue_comment",
+            "label",
+            "membership",
+            "merge_group",
+            "organization",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "release",
+            "repository",
+            "team"
+          ]
+        },
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit/pulls/8",
+            "id": 5606256281,
+            "number": 8,
+            "head": {
+              "ref": "case-08",
+              "sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+              "repo": {
+                "id": 1480664503,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit",
+                "name": "bench-coderabbit"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+              "repo": {
+                "id": 1480664503,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-coderabbit",
+                "name": "bench-coderabbit"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

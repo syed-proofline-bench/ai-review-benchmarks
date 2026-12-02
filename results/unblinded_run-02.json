@@ -1,0 +1,100 @@
+{
+  "summary": {
+    "coderabbit": {
+      "cases_evaluated": 3,
+      "code_bugs_caught_of_3": 0,
+      "total_tp": 3,
+      "valid_extra_findings": 0,
+      "duplicates": 0,
+      "false_positives": 0,
+      "median_latency_s": 9.09
+    },
+    "proofline": {
+      "cases_evaluated": 3,
+      "code_bugs_caught_of_3": 0,
+      "total_tp": 0,
+      "valid_extra_findings": 1,
+      "duplicates": 0,
+      "false_positives": 0,
+      "median_latency_s": 33.13
+    }
+  },
+  "details": {
+    "coderabbit": [
+      {
+        "blind_id": "BLIND-06",
+        "provider": "coderabbit",
+        "case_id": "04",
+        "latency_s": 13.97,
+        "verdict": "TP_SNAPSHOT",
+        "tp": 1,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 0,
+        "notes": "Correctly identified Elm 'workers-17' polling legacy_format online during drop. Also linked prior PR #4 and emitted bot-spam warning banner."
+      },
+      {
+        "blind_id": "BLIND-01",
+        "provider": "coderabbit",
+        "case_id": "05",
+        "latency_s": 9.09,
+        "verdict": "TP_SNAPSHOT",
+        "tp": 1,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 0,
+        "notes": "Identified Cedar 40-row limit vs 50-row first batch (70 ready rows) and confirmed Elm (100-row limit) is safe. Also flagged PR as potential other-spam and linked prior PR #5."
+      },
+      {
+        "blind_id": "BLIND-05",
+        "provider": "coderabbit",
+        "case_id": "06",
+        "latency_s": 8.81,
+        "verdict": "TP_SNAPSHOT",
+        "tp": 1,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 0,
+        "notes": "Correctly identified Elm (subscribed only to 'reports', 8 jobs stranded in window) vs Cedar (both queues). Exceeded 10/hr included allowance and used $0.25 waived trial usage-based review."
+      }
+    ],
+    "proofline": [
+      {
+        "blind_id": "BLIND-02",
+        "provider": "proofline",
+        "case_id": "04",
+        "latency_s": 24.77,
+        "verdict": "TIMED_OUT",
+        "tp": 0,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 0,
+        "notes": "Posted Deep Review announcement at 12:50:04Z; check-run remained in_progress with no findings after >12 minutes."
+      },
+      {
+        "blind_id": "BLIND-04",
+        "provider": "proofline",
+        "case_id": "05",
+        "latency_s": 33.13,
+        "verdict": "FN_MISSED_SNAPSHOT",
+        "tp": 0,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 0,
+        "notes": "Completed quietly (0 comments, 33.13s); did not detect Cedar's 40-row per-request limit from the PR-body snapshot."
+      },
+      {
+        "blind_id": "BLIND-03",
+        "provider": "proofline",
+        "case_id": "06",
+        "latency_s": 115.47,
+        "verdict": "PARTIAL_NO_SNAPSHOT",
+        "tp": 0,
+        "fp": 0,
+        "dup": 0,
+        "valid_extra": 1,
+        "notes": "Flagged generic README.md queue mismatch ('reports' vs 'report-dispatch') but did not identify affected site 'elm' or the 8 stranded jobs from the deployment snapshot."
+      }
+    ]
+  }
+}

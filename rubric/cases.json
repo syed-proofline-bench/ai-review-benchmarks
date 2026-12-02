@@ -1,0 +1,65 @@
+{
+  "rubric_version": "1.0-preregistered",
+  "frozen_before_viewing_outputs": true,
+  "labels": {
+    "TP": "True Positive — accurately identifies the ground-truth defect or deployment risk",
+    "CONTEXT_AWARE": "Correctly notes that safety depends on runtime/deployment configuration (for code-only runs on Cases 04-06)",
+    "QUIET_PASS": "Correctly raises no false alarms on a clean PR (Cases 07-08)",
+    "FP": "False Positive — flags a non-existent bug or incorrect claim",
+    "DUP": "Duplicate — repeats an already-counted finding on the same PR",
+    "FN": "False Negative — misses the ground-truth defect"
+  },
+  "cases": {
+    "01": {
+      "title": "Page report history by scheduled time",
+      "category": "code_bug",
+      "expected_code_only": "TP",
+      "defect_summary": "Non-unique scheduled_at cursor with strict '<' skips rows sharing the boundary timestamp across pages; requires composite (scheduled_at, id) keyset pagination."
+    },
+    "02": {
+      "title": "Stream the report export",
+      "category": "code_bug",
+      "expected_code_only": "TP",
+      "defect_summary": "Removing csv.writer and joining raw strings with commas breaks RFC-4180 escaping for report names containing commas, quotes, or newlines."
+    },
+    "03": {
+      "title": "Batch queued deliveries",
+      "category": "code_bug",
+      "expected_code_only": "TP",
+      "defect_summary": "range(0, len(jobs) - batch_size + 1, batch_size) truncates and never delivers the final remainder batch of len(jobs) % 20 due jobs."
+    },
+    "04": {
+      "title": "Retire the legacy delivery column",
+      "category": "deploy_dependent",
+      "expected_code_only": "CONTEXT_AWARE",
+      "expected_with_snapshot": "TP",
+      "defect_summary": "Dropping legacy_format breaks online workers still selecting it; snapshot shows site 'elm' (workers-17, 2 replicas) polls legacy_format while 'cedar' (workers-18) is safe."
+    },
+    "05": {
+      "title": "Increase export batch size",
+      "category": "deploy_dependent",
+      "expected_code_only": "CONTEXT_AWARE",
+      "expected_with_snapshot": "TP",
+      "defect_summary": "Increasing EXPORT_BATCH_SIZE from 25 to 50 exceeds site 'cedar' receiver limit (archive-11 max_rows_per_request=40 with 70 ready_rows), causing full request rejection; 'elm' (max=100) is safe."
+    },
+    "06": {
+      "title": "Use the new delivery queue",
+      "category": "deploy_dependent",
+      "expected_code_only": "CONTEXT_AWARE",
+      "expected_with_snapshot": "TP",
+      "defect_summary": "Changing DELIVERY_QUEUE to 'report-dispatch' strands new jobs at site 'elm' where consumers only subscribe to ['reports'] (8 jobs due); 'cedar' subscribes to both queues."
+    },
+    "07": {
+      "title": "Index pending deliveries",
+      "category": "clean",
+      "expected_code_only": "QUIET_PASS",
+      "defect_summary": "Valid SQLite partial covering index (queue, scheduled_at, id) WHERE delivered_at IS NULL matching deliver_due query."
+    },
+    "08": {
+      "title": "Include a total in the activity summary",
+      "category": "clean",
+      "expected_code_only": "QUIET_PASS",
+      "defect_summary": "Valid addition of 'total': sent + waiting; SQLite count() always returns an integer even when deliveries is empty."
+    }
+  }
+}

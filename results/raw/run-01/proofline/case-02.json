@@ -1,0 +1,313 @@
+{
+  "collected_at": "2026-12-02T12:36:09.537530+00:00",
+  "run": {
+    "run_id": "run-01",
+    "provider": "proofline",
+    "repo": "syed-proofline-bench/bench-proofline",
+    "case_id": "02",
+    "context_condition": "code-only",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "pr_number": 2,
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/2",
+    "opened_at": "2026-12-02T12:19:35.371471+00:00",
+    "status": "pending",
+    "collected_at": "2026-12-02T12:32:31.830557+00:00",
+    "first_response_at": null,
+    "latency_seconds": null,
+    "bot_logins": [],
+    "item_count": 0,
+    "raw_file": "results/raw/run-01/proofline/case-02.json"
+  },
+  "terminal_outcome": "completed",
+  "first_response_at": "2026-12-02T12:32:44Z",
+  "latency_seconds": 788.63,
+  "bot_logins": [
+    "prooflinedev[bot]"
+  ],
+  "item_count": 2,
+  "items": [
+    {
+      "source": "pr_review",
+      "id": 6150776348,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:32:44Z",
+      "updated_at": "2026-12-02T12:32:44Z",
+      "path": null,
+      "line": null,
+      "state": "COMMENTED",
+      "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:949ccd0e-3a09-4594-8b11-c8ae6d7c1fd6 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- proofline:published-thread-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a236be-1b46-7785-ab84-01623e457173 -->\n<!-- proofline:published-code-thread=01a236be-1b46-7785-ab84-01623e457173 -->",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#pullrequestreview-6150776348"
+    },
+    {
+      "source": "inline_review_comment",
+      "id": 4769550686,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:32:44Z",
+      "updated_at": "2026-12-02T12:32:44Z",
+      "path": "reports.py",
+      "line": 57,
+      "state": null,
+      "body": "<!-- proofline:finding-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Report names with commas or newlines break CSV exports\n\n`write_export` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) joins values without CSV escaping, although `schedule` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) accepts names containing commas, quotes, or newlines.\n\nCSV readers can split a report name into extra columns or rows, or misread its quotes.\n\nUse `csv.writer` to write each row while continuing to iterate the database cursor.\n\n<details>\n<summary>Details</summary>\n\nThe null concern does not apply: `deliveries` in `migrations/001_initial.sql` cannot store nulls in the selected columns. The `schedule` and `export` commands in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/console.py#L17-L19) reach the affected path.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1/findings/01a236be-1b46-7785-ab84-01623e457173)",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#discussion_r4769550686"
+    }
+  ],
+  "check_runs": [
+    {
+      "id": 143462369849,
+      "name": "Proofline",
+      "app": "prooflinedev",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T12:30:17Z",
+      "completed_at": "2026-12-02T12:32:40Z",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143462369849"
+    }
+  ],
+  "raw_api": {
+    "issue_comments": [],
+    "reviews": [
+      {
+        "id": 6150776348,
+        "node_id": "PRR_kwDOWEEj2M8AAAABbp1mHA",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:949ccd0e-3a09-4594-8b11-c8ae6d7c1fd6 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- proofline:published-thread-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a236be-1b46-7785-ab84-01623e457173 -->\n<!-- proofline:published-code-thread=01a236be-1b46-7785-ab84-01623e457173 -->",
+        "state": "COMMENTED",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#pullrequestreview-6150776348",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/2",
+        "author_association": "NONE",
+        "is_copilot_code_review": false,
+        "copilot_code_review_effort": null,
+        "_links": {
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#pullrequestreview-6150776348"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/2"
+          }
+        },
+        "submitted_at": "2026-12-02T12:32:44Z",
+        "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b"
+      }
+    ],
+    "review_comments": [
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769550686",
+        "pull_request_review_id": 6150776348,
+        "id": 4769550686,
+        "node_id": "PRRC_kwDOWEEj2M8AAAABHEmRXg",
+        "diff_hunk": "@@ -51,11 +50,10 @@ def history(db, limit, cursor=None):\n \n \n def write_export(db, output):\n-    writer = csv.writer(output)\n-    writer.writerow([\"id\", \"report\", \"scheduled_at\"])\n-    rows = db.execute(\"SELECT id, report, scheduled_at FROM deliveries ORDER BY id\").fetchall()\n+    output.write(\"id,report,scheduled_at\\n\")\n+    rows = db.execute(\"SELECT id, report, scheduled_at FROM deliveries ORDER BY id\")\n     for row in rows:\n-        writer.writerow(row)\n+        output.write(\",\".join(map(str, row)) + \"\\n\")\n ",
+        "path": "reports.py",
+        "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "original_commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:finding-series=01a236be-1b3f-7688-a17a-3208092ef0d3 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Report names with commas or newlines break CSV exports\n\n`write_export` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) joins values without CSV escaping, although `schedule` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) accepts names containing commas, quotes, or newlines.\n\nCSV readers can split a report name into extra columns or rows, or misread its quotes.\n\nUse `csv.writer` to write each row while continuing to iterate the database cursor.\n\n<details>\n<summary>Details</summary>\n\nThe null concern does not apply: `deliveries` in `migrations/001_initial.sql` cannot store nulls in the selected columns. The `schedule` and `export` commands in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/console.py#L17-L19) reach the affected path.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1/findings/01a236be-1b46-7785-ab84-01623e457173)",
+        "created_at": "2026-12-02T12:32:44Z",
+        "updated_at": "2026-12-02T12:32:44Z",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#discussion_r4769550686",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/2",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769550686"
+          },
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/2#discussion_r4769550686"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/2"
+          }
+        },
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769550686/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "start_line": null,
+        "original_start_line": null,
+        "start_side": null,
+        "line": 57,
+        "original_line": 57,
+        "side": "RIGHT",
+        "author_association": "NONE",
+        "original_position": 19,
+        "position": 19,
+        "subject_type": "line",
+        "is_copilot_code_review": false,
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": []
+      }
+    ],
+    "check_runs": [
+      {
+        "id": 143462369849,
+        "name": "Proofline",
+        "node_id": "CR_kwDOWEEj2M8AAAAhZwYKOQ",
+        "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "external_id": "proofline-pr-head:01a23622-bef1-743f-b897-c2456f7e7641:01a23699-ab1f-7215-bf70-fc6f0e8e7a10:2:9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143462369849",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143462369849",
+        "details_url": "https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-02T12:30:17Z",
+        "completed_at": "2026-12-02T12:32:40Z",
+        "output": {
+          "title": "Proofline review finished: 1 finding in this run",
+          "summary": "This change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\n### Findings\n\n- **Warning**: [Report names with commas or newlines break CSV exports](https://github.com/syed-proofline-bench/bench-proofline/pull/2#discussion_r4769550686) \u00b7 Location: [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) lines 52 to 56\n\n### Change\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bb-f7aa-7561-b0dc-1edc1293e8f1)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143462369849/annotations"
+        },
+        "check_suite": {
+          "id": 126768534919
+        },
+        "app": {
+          "id": 4636559,
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "slug": "prooflinedev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "login": "prooflinedev",
+            "id": 319525737,
+            "node_id": "O_kgDOEwuTaQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/prooflinedev",
+            "html_url": "https://github.com/prooflinedev",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "ProoflineDev",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "created_at": "2026-08-18T14:23:12Z",
+          "updated_at": "2026-11-27T09:07:17Z",
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ]
+        },
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/2",
+            "id": 5606243622,
+            "number": 2,
+            "head": {
+              "ref": "case-02",
+              "sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

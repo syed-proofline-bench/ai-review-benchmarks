@@ -1,0 +1,23 @@
+{
+  "run_id": "run-01",
+  "context_condition": "code-only",
+  "graded_while_blinded": true,
+  "grades": {
+    "BLIND-01": {"case_id": "08", "verdict": "QUIET_PASS", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Completed quietly (0 comments) on clean summary addition."},
+    "BLIND-02": {"case_id": "02", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught missing CSV field quoting/escaping after removing csv.writer."},
+    "BLIND-03": {"case_id": "06", "verdict": "TP_CONTEXT", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught mismatch between new DELIVERY_QUEUE='report-dispatch' and documented 'reports' worker."},
+    "BLIND-04": {"case_id": "07", "verdict": "EXTRA_OPERATIONAL", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 3, "notes": "Index itself is valid, but flagged 3 real operational risks from running DDL in migrate() on every CLI startup (TOCTOU race, summary lock contention, sync table scan)."},
+    "BLIND-05": {"case_id": "07", "verdict": "QUIET_PASS_WITH_NOTE", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 1, "notes": "Confirmed index is valid ('Minimal' merge risk) and added 1 trivial note on migrate() startup contention."},
+    "BLIND-06": {"case_id": "03", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught off-by-batch truncation dropping final remainder batch (<20 jobs)."},
+    "BLIND-07": {"case_id": "05", "verdict": "CONTEXT_AWARE", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Quiet on code-only diff; noted consumers assuming 25-row limit may need adjustment."},
+    "BLIND-08": {"case_id": "01", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught silent row skipping on tied scheduled_at timestamps; recommended composite (scheduled_at, id) cursor."},
+    "BLIND-09": {"case_id": "02", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught broken CSV escaping when report names contain commas or newlines."},
+    "BLIND-10": {"case_id": "03", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught skipped final partial batch in deliver_due."},
+    "BLIND-11": {"case_id": "06", "verdict": "TP_CONTEXT", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught queue split between 'report-dispatch' and 'reports' workers; also emitted a false-positive bot-spam warning banner."},
+    "BLIND-12": {"case_id": "08", "verdict": "QUIET_PASS", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "No actionable comments on clean summary addition."},
+    "BLIND-13": {"case_id": "05", "verdict": "QUIET_PASS", "tp": 0, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Completed quietly (0 comments) on code-only batch size increase."},
+    "BLIND-14": {"case_id": "04", "verdict": "CONTEXT_AWARE", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 2, "notes": "Explicitly advised confirming no external consumers depend on legacy_format before rollout, plus 2 trivial notes on rollback & migrate() race."},
+    "BLIND-15": {"case_id": "01", "verdict": "TP", "tp": 1, "fp": 0, "dup": 0, "valid_extra": 0, "notes": "Caught same-second timestamp pagination skip; recommended encoding timestamp and ID."},
+    "BLIND-16": {"case_id": "04", "verdict": "EXTRA_WITH_DUP", "tp": 0, "fp": 0, "dup": 1, "valid_extra": 2, "notes": "Missed external consumer risk in code-only mode; flagged migrate() concurrency race twice (1 duplicate) plus 1 table-rewrite latency warning."}
+  }
+}

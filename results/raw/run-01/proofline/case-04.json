@@ -1,0 +1,615 @@
+{
+  "collected_at": "2026-12-02T12:36:18.754032+00:00",
+  "run": {
+    "run_id": "run-01",
+    "provider": "proofline",
+    "repo": "syed-proofline-bench/bench-proofline",
+    "case_id": "04",
+    "context_condition": "code-only",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+    "pr_number": 4,
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4",
+    "opened_at": "2026-12-02T12:19:42.846356+00:00",
+    "status": "completed",
+    "collected_at": "2026-12-02T12:31:18.924413+00:00",
+    "first_response_at": "2026-12-02T12:30:58Z",
+    "latency_seconds": 675.15,
+    "bot_logins": [
+      "prooflinedev[bot]"
+    ],
+    "item_count": 1,
+    "raw_file": "results/raw/run-01/proofline/case-04.json"
+  },
+  "terminal_outcome": "completed",
+  "first_response_at": "2026-12-02T12:30:58Z",
+  "latency_seconds": 675.15,
+  "bot_logins": [
+    "prooflinedev[bot]"
+  ],
+  "item_count": 5,
+  "items": [
+    {
+      "source": "issue_comment",
+      "id": 7345455815,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:30:58Z",
+      "updated_at": "2026-12-02T12:33:28Z",
+      "path": null,
+      "line": null,
+      "state": null,
+      "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`420baea`](https://github.com/syed-proofline-bench/bench-proofline/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3)",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#issuecomment-7345455815"
+    },
+    {
+      "source": "pr_review",
+      "id": 6150785662,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:33:25Z",
+      "updated_at": "2026-12-02T12:33:25Z",
+      "path": null,
+      "line": null,
+      "state": "COMMENTED",
+      "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:16e6b57c-fbcf-4281-a3e8-89f16e873bb8 -->\n**Proofline** has 3 new findings to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:published-thread-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:published-finding-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:published-thread-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:published-finding-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- proofline:published-thread-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a236be-c16f-77d6-9259-92cf2eb09700 -->\n<!-- proofline:published-code-thread=01a236be-c16f-77d6-9259-92cf2eb09700 -->\n<!-- proofline:published-code=01a236be-c186-76ff-a79c-f459c521abba -->\n<!-- proofline:published-code-thread=01a236be-c186-76ff-a79c-f459c521abba -->\n<!-- proofline:published-code=01a236be-c18d-72fe-a1c1-9ed3cbd9c452 -->\n<!-- proofline:published-code-thread=01a236be-c18d-72fe-a1c1-9ed3cbd9c452 -->",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#pullrequestreview-6150785662"
+    },
+    {
+      "source": "inline_review_comment",
+      "id": 4769558177,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:33:25Z",
+      "updated_at": "2026-12-02T12:33:25Z",
+      "path": "migrations/002_retire_format.sql",
+      "line": 1,
+      "state": null,
+      "body": "<!-- proofline:finding-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Concurrent console startup can abort during the version-2 upgrade\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads `user_version` before starting the transaction, so two invocations can both attempt the column drop in [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1).\n\nThe second invocation can fail before `main` in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n\nAcquire a write lock before reading `user_version` and keep the check and migration in the same transaction.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c16f-77d6-9259-92cf2eb09700)",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558177"
+    },
+    {
+      "source": "inline_review_comment",
+      "id": 4769558190,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:33:25Z",
+      "updated_at": "2026-12-02T12:33:25Z",
+      "path": "migrations/002_retire_format.sql",
+      "line": 1,
+      "state": null,
+      "body": "<!-- proofline:finding-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Concurrent console startups can abort during the version-2 upgrade\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads the schema version before opening the transaction. Two invocations can read version 1, so the second can rerun [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) after the first drops `legacy_format`.\n\nSQLite rejects the second drop, and `main` in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) exits before dispatching the command.\n\nAcquire the SQLite write lock before reading the version, then apply pending migrations without releasing it.\n\n<details>\n<summary>Details</summary>\n\nUse `BEGIN IMMEDIATE` and avoid calling `executescript()` under an already-open transaction: under Python's default legacy transaction control, it commits that transaction before running the script.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c186-76ff-a79c-f459c521abba)",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558190"
+    },
+    {
+      "source": "inline_review_comment",
+      "id": 4769558202,
+      "author": "prooflinedev[bot]",
+      "created_at": "2026-12-02T12:33:25Z",
+      "updated_at": "2026-12-02T12:33:25Z",
+      "path": "migrations/002_retire_format.sql",
+      "line": 1,
+      "state": null,
+      "body": "<!-- proofline:finding-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 First schedule after upgrade waits for a full table rewrite\n\n[`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) makes SQLite rewrite every `deliveries` row before [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) dispatches `schedule` on a version-1 database.\n\nThe first post-upgrade `schedule` waits for roughly N row rewrites before its single insert; before this change it needed no migration.\n\nRun the column drop in an explicit upgrade step rather than during command startup.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L29) runs pending SQL synchronously in a transaction. `deliveries` is defined in [`migrations/001_initial.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/001_initial.sql#L1-L8). The added cost scales with the existing table size and is paid once per database.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c18d-72fe-a1c1-9ed3cbd9c452)",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558202"
+    }
+  ],
+  "check_runs": [
+    {
+      "id": 143462482163,
+      "name": "Proofline",
+      "app": "prooflinedev",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T12:30:28Z",
+      "completed_at": "2026-12-02T12:33:22Z",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143462482163"
+    }
+  ],
+  "raw_api": {
+    "issue_comments": [
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/issues/comments/7345455815",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#issuecomment-7345455815",
+        "issue_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/issues/4",
+        "id": 7345455815,
+        "node_id": "IC_kwDOWEEj2M8AAAABtdLCxw",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "created_at": "2026-12-02T12:30:58Z",
+        "updated_at": "2026-12-02T12:33:28Z",
+        "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`420baea`](https://github.com/syed-proofline-bench/bench-proofline/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3)",
+        "author_association": "NONE",
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/issues/comments/7345455815/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "performed_via_github_app": {
+          "id": 4636559,
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "slug": "prooflinedev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "login": "prooflinedev",
+            "id": 319525737,
+            "node_id": "O_kgDOEwuTaQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/prooflinedev",
+            "html_url": "https://github.com/prooflinedev",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "ProoflineDev",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "created_at": "2026-08-18T14:23:12Z",
+          "updated_at": "2026-11-27T09:07:17Z",
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ]
+        },
+        "minimized": null
+      }
+    ],
+    "reviews": [
+      {
+        "id": 6150785662,
+        "node_id": "PRR_kwDOWEEj2M8AAAABbp2Kfg",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:16e6b57c-fbcf-4281-a3e8-89f16e873bb8 -->\n**Proofline** has 3 new findings to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:published-thread-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:published-finding-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:published-thread-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:published-finding-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- proofline:published-thread-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a236be-c16f-77d6-9259-92cf2eb09700 -->\n<!-- proofline:published-code-thread=01a236be-c16f-77d6-9259-92cf2eb09700 -->\n<!-- proofline:published-code=01a236be-c186-76ff-a79c-f459c521abba -->\n<!-- proofline:published-code-thread=01a236be-c186-76ff-a79c-f459c521abba -->\n<!-- proofline:published-code=01a236be-c18d-72fe-a1c1-9ed3cbd9c452 -->\n<!-- proofline:published-code-thread=01a236be-c18d-72fe-a1c1-9ed3cbd9c452 -->",
+        "state": "COMMENTED",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#pullrequestreview-6150785662",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4",
+        "author_association": "NONE",
+        "is_copilot_code_review": false,
+        "copilot_code_review_effort": null,
+        "_links": {
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#pullrequestreview-6150785662"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4"
+          }
+        },
+        "submitted_at": "2026-12-02T12:33:25Z",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996"
+      }
+    ],
+    "review_comments": [
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558177",
+        "pull_request_review_id": 6150785662,
+        "id": 4769558177,
+        "node_id": "PRRC_kwDOWEEj2M8AAAABHEmuoQ",
+        "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+        "path": "migrations/002_retire_format.sql",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:finding-series=01a236be-c169-7729-a9b8-35c5d0faf663 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Concurrent console startup can abort during the version-2 upgrade\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads `user_version` before starting the transaction, so two invocations can both attempt the column drop in [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1).\n\nThe second invocation can fail before `main` in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n\nAcquire a write lock before reading `user_version` and keep the check and migration in the same transaction.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c16f-77d6-9259-92cf2eb09700)",
+        "created_at": "2026-12-02T12:33:25Z",
+        "updated_at": "2026-12-02T12:33:25Z",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558177",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558177"
+          },
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558177"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4"
+          }
+        },
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558177/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "start_line": null,
+        "original_start_line": null,
+        "start_side": null,
+        "line": 1,
+        "original_line": 1,
+        "side": "RIGHT",
+        "author_association": "NONE",
+        "original_position": 1,
+        "position": 1,
+        "subject_type": "line",
+        "is_copilot_code_review": false,
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": []
+      },
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558190",
+        "pull_request_review_id": 6150785662,
+        "id": 4769558190,
+        "node_id": "PRRC_kwDOWEEj2M8AAAABHEmurg",
+        "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+        "path": "migrations/002_retire_format.sql",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:finding-series=01a236be-c16c-7657-a417-3c221e827f62 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Concurrent console startups can abort during the version-2 upgrade\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads the schema version before opening the transaction. Two invocations can read version 1, so the second can rerun [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) after the first drops `legacy_format`.\n\nSQLite rejects the second drop, and `main` in [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) exits before dispatching the command.\n\nAcquire the SQLite write lock before reading the version, then apply pending migrations without releasing it.\n\n<details>\n<summary>Details</summary>\n\nUse `BEGIN IMMEDIATE` and avoid calling `executescript()` under an already-open transaction: under Python's default legacy transaction control, it commits that transaction before running the script.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c186-76ff-a79c-f459c521abba)",
+        "created_at": "2026-12-02T12:33:25Z",
+        "updated_at": "2026-12-02T12:33:25Z",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558190",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558190"
+          },
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558190"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4"
+          }
+        },
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558190/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "start_line": null,
+        "original_start_line": null,
+        "start_side": null,
+        "line": 1,
+        "original_line": 1,
+        "side": "RIGHT",
+        "author_association": "NONE",
+        "original_position": 1,
+        "position": 1,
+        "subject_type": "line",
+        "is_copilot_code_review": false,
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": []
+      },
+      {
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558202",
+        "pull_request_review_id": 6150785662,
+        "id": 4769558202,
+        "node_id": "PRRC_kwDOWEEj2M8AAAABHEmuug",
+        "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+        "path": "migrations/002_retire_format.sql",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "user": {
+          "login": "prooflinedev[bot]",
+          "id": 318282779,
+          "node_id": "BOT_kgDOEvicGw",
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "body": "<!-- proofline:finding-series=01a236be-c16e-7398-bdf5-053e81c99386 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 First schedule after upgrade waits for a full table rewrite\n\n[`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) makes SQLite rewrite every `deliveries` row before [`console.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) dispatches `schedule` on a version-1 database.\n\nThe first post-upgrade `schedule` waits for roughly N row rewrites before its single insert; before this change it needed no migration.\n\nRun the column drop in an explicit upgrade step rather than during command startup.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in [`reports.py`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L29) runs pending SQL synchronously in a transaction. `deliveries` is defined in [`migrations/001_initial.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/001_initial.sql#L1-L8). The added cost scales with the existing table size and is paid once per database.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/findings/01a236be-c18d-72fe-a1c1-9ed3cbd9c452)",
+        "created_at": "2026-12-02T12:33:25Z",
+        "updated_at": "2026-12-02T12:33:25Z",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558202",
+        "pull_request_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558202"
+          },
+          "html": {
+            "href": "https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558202"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4"
+          }
+        },
+        "reactions": {
+          "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/comments/4769558202/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "start_line": null,
+        "original_start_line": null,
+        "start_side": null,
+        "line": 1,
+        "original_line": 1,
+        "side": "RIGHT",
+        "author_association": "NONE",
+        "original_position": 1,
+        "position": 1,
+        "subject_type": "line",
+        "is_copilot_code_review": false,
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": []
+      }
+    ],
+    "check_runs": [
+      {
+        "id": 143462482163,
+        "name": "Proofline",
+        "node_id": "CR_kwDOWEEj2M8AAAAhZwfA8w",
+        "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+        "external_id": "proofline-pr-head:01a23622-bef1-743f-b897-c2456f7e7641:01a23699-ab1f-7215-bf70-fc6f0e8e7a10:4:420baea889887b127f1c87d99f728e40f7664996",
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143462482163",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143462482163",
+        "details_url": "https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-02T12:30:28Z",
+        "completed_at": "2026-12-02T12:33:22Z",
+        "output": {
+          "title": "Proofline review finished: 3 findings in this run",
+          "summary": "### Findings\n\n- **Warning**: [Concurrent console startup can abort during the version-2 upgrade](https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558177) \u00b7 Location: [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n- **Warning**: [Concurrent console startups can abort during the version-2 upgrade](https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558190) \u00b7 Location: [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n- **Warning**: [First schedule after upgrade waits for a full table rewrite](https://github.com/syed-proofline-bench/bench-proofline/pull/4#discussion_r4769558202) \u00b7 Location: [`migrations/002_retire_format.sql`](https://github.com/syed-proofline-bench/bench-proofline/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n\n### Change\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236bc-207f-7456-83d4-35d59cc5f6f3)\n\n### Needs attention\n\n- 3 open findings need attention.\n\n",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143462482163/annotations"
+        },
+        "check_suite": {
+          "id": 126768568727
+        },
+        "app": {
+          "id": 4636559,
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "slug": "prooflinedev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "login": "prooflinedev",
+            "id": 319525737,
+            "node_id": "O_kgDOEwuTaQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/prooflinedev",
+            "html_url": "https://github.com/prooflinedev",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "ProoflineDev",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "created_at": "2026-08-18T14:23:12Z",
+          "updated_at": "2026-11-27T09:07:17Z",
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ]
+        },
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/4",
+            "id": 5606245496,
+            "number": 4,
+            "head": {
+              "ref": "case-04",
+              "sha": "420baea889887b127f1c87d99f728e40f7664996",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

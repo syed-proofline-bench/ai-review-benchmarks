@@ -1,0 +1,38 @@
+{
+  "BLIND-01": {
+    "provider": "coderabbit",
+    "case_id": "05",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/10",
+    "raw_file": "results/raw/run-02/coderabbit/case-05.json"
+  },
+  "BLIND-02": {
+    "provider": "proofline",
+    "case_id": "04",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/9",
+    "raw_file": "results/raw/run-02/proofline/case-04.json"
+  },
+  "BLIND-03": {
+    "provider": "proofline",
+    "case_id": "06",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/11",
+    "raw_file": "results/raw/run-02/proofline/case-06.json"
+  },
+  "BLIND-04": {
+    "provider": "proofline",
+    "case_id": "05",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/10",
+    "raw_file": "results/raw/run-02/proofline/case-05.json"
+  },
+  "BLIND-05": {
+    "provider": "coderabbit",
+    "case_id": "06",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/11",
+    "raw_file": "results/raw/run-02/coderabbit/case-06.json"
+  },
+  "BLIND-06": {
+    "provider": "coderabbit",
+    "case_id": "04",
+    "pr_url": "https://github.com/syed-proofline-bench/bench-coderabbit/pull/9",
+    "raw_file": "results/raw/run-02/coderabbit/case-04.json"
+  }
+}

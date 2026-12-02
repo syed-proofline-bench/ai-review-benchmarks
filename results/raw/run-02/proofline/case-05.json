@@ -1,0 +1,170 @@
+{
+  "collected_at": "2026-12-02T12:56:30.465265+00:00",
+  "run": {
+    "run_id": "run-02",
+    "provider": "proofline",
+    "repo": "syed-proofline-bench/bench-proofline",
+    "case_id": "05",
+    "context_condition": "with-snapshot",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "pr_number": 10,
+    "pr_url": "https://github.com/syed-proofline-bench/bench-proofline/pull/10",
+    "opened_at": "2026-12-02T12:49:44.874638+00:00",
+    "status": "completed_quiet",
+    "collected_at": "2026-12-02T12:53:17.026035+00:00",
+    "first_response_at": "2026-12-02T12:50:18Z",
+    "latency_seconds": 33.13,
+    "bot_logins": [],
+    "item_count": 0,
+    "raw_file": "results/raw/run-02/proofline/case-05.json"
+  },
+  "terminal_outcome": "completed_quiet",
+  "first_response_at": "2026-12-02T12:50:18Z",
+  "latency_seconds": 33.13,
+  "bot_logins": [],
+  "item_count": 0,
+  "items": [],
+  "check_runs": [
+    {
+      "id": 143473884905,
+      "name": "Proofline",
+      "app": "prooflinedev",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T12:49:46Z",
+      "completed_at": "2026-12-02T12:50:18Z",
+      "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143473884905"
+    }
+  ],
+  "raw_api": {
+    "issue_comments": [],
+    "reviews": [],
+    "review_comments": [],
+    "check_runs": [
+      {
+        "id": 143473884905,
+        "name": "Proofline",
+        "node_id": "CR_kwDOWEEj2M8AAAAhZ7W-6Q",
+        "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "external_id": "proofline-pr-head:01a23622-bef1-743f-b897-c2456f7e7641:01a23699-ab1f-7215-bf70-fc6f0e8e7a10:10:1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143473884905",
+        "html_url": "https://github.com/syed-proofline-bench/bench-proofline/runs/143473884905",
+        "details_url": "https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236cd-cd5c-7458-89a5-401585162dd1",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-02T12:49:46Z",
+        "completed_at": "2026-12-02T12:50:18Z",
+        "output": {
+          "title": "Proofline review finished: no new findings",
+          "summary": "This change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236cd-cd5c-7458-89a5-401585162dd1)\n\nNo new findings in this review.\n\n### Change\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236cd-cd5c-7458-89a5-401585162dd1/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a23622-bef1-743f-b897-c2456f7e7641/reviews/01a236cd-cd5c-7458-89a5-401585162dd1)\n\n",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/check-runs/143473884905/annotations"
+        },
+        "check_suite": {
+          "id": 126768586531
+        },
+        "app": {
+          "id": 4636559,
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "slug": "prooflinedev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "login": "prooflinedev",
+            "id": 319525737,
+            "node_id": "O_kgDOEwuTaQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/prooflinedev",
+            "html_url": "https://github.com/prooflinedev",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "ProoflineDev",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "created_at": "2026-08-18T14:23:12Z",
+          "updated_at": "2026-11-27T09:07:17Z",
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ]
+        },
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline/pulls/5",
+            "id": 5606246396,
+            "number": 5,
+            "head": {
+              "ref": "case-05",
+              "sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+              "repo": {
+                "id": 1480664024,
+                "url": "https://api.github.com/repos/syed-proofline-bench/bench-proofline",
+                "name": "bench-proofline"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

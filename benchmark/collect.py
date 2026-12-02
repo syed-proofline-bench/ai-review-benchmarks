@@ -17,6 +17,19 @@ from pathlib import Path
 
 MANIFEST_PATH = Path("results/runs.json")
 RAW_DIR = Path("results/raw")
+import re
+
+RUN_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+def safe_raw_dir(run_id: str) -> Path:
+    if not RUN_ID_RE.match(run_id) or run_id in {".", ".."}:
+        raise ValueError(f"Invalid --run-id {run_id!r}")
+    base = RAW_DIR.resolve()
+    target = (base / run_id).resolve()
+    if target == base or base not in target.parents:
+        raise ValueError(f"Unsafe run path for run_id {run_id!r}")
+    return target
+
 HUMAN_LOGINS = {"Syed-san"}
 
 QUOTA_KEYWORDS = (

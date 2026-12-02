@@ -45,6 +45,11 @@ def main() -> None:
     run_lookup = {(r["run_id"], r["provider"], r["case_id"]): r for r in manifest["runs"]}
 
     base_sha = manifest["runs"][0]["base_sha"][:7]
+    raw_cases = rubric.get("cases", {})
+    case_titles = {
+        k: (v.get("title", "") if isinstance(v, dict) else str(v))
+        for k, v in (raw_cases.items() if isinstance(raw_cases, dict) else enumerate(raw_cases))
+    }
 
     lines = [
         "# AI Pull Request Reviewer Benchmark Report",

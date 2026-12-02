@@ -8,8 +8,11 @@ opens identical PRs, and logs full provenance (SHAs, timestamps, URLs) for audit
 import argparse
 import json
 import os
+import re
+import stat
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -19,6 +22,13 @@ from pathlib import Path
 ORG = "syed-proofline-bench"
 CASES_DIR = Path("cases")
 MANIFEST_PATH = Path("results/runs.json")
+RUN_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def validate_run_id(run_id: str) -> str:
+    if not RUN_ID_PATTERN.match(run_id) or run_id in {".", ".."}:
+        raise ValueError(f"Invalid --run-id {run_id!r}: must match ^[A-Za-z0-9._-]+$")
+    return run_id
 
 
 def gh_api(method: str, path: str, token: str, payload: dict | None = None) -> dict:
@@ -45,9 +55,23 @@ def gh_api(method: str, path: str, token: str, payload: dict | None = None) -> d
         raise RuntimeError(f"GitHub API {method} {path} failed ({e.code}): {err_body}") from e
 
 
-def run_git(args: list[str]) -> str:
-    res = subprocess.run(["git", *args], check=True, capture_output=True, text=True)
-    return res.stdout.strip()
+def run_git(args: list[str], token: str | None = None) -> str:
+    env = os.environ.copy()
+    askpass_path: str | None = None
+    try:
+        if token is not None:
+            fd, askpass_path = tempfile.mkstemp(prefix="git-askpass-", suffix=".sh")
+            os.chmod(askpass_path, stat.S_IRWXU)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write('#!/bin/sh\necho "$BENCH_GIT_TOKEN"\n')
+            env["BENCH_GIT_TOKEN"] = token
+            env["GIT_ASKPASS"] = askpass_path
+            env["GIT_TERMINAL_PROMPT"] = "0"
+        res = subprocess.run(["git", *args], check=True, capture_output=True, text=True, env=env)
+        return res.stdout.strip()
+    finally:
+        if askpass_path and os.path.exists(askpass_path):
+            os.unlink(askpass_path)
 
 
 def load_manifest() -> dict:
@@ -80,8 +104,11 @@ def read_case_metadata(case_id: str) -> tuple[str, str]:
 
 def ensure_repo(org: str, repo_name: str, token: str) -> None:
     try:
-        gh_api("GET", f"/repos/{org}/{repo_name}", token)
-        print(f"  [ok] Repo {org}/{repo_name} already exists.")
+        existing = gh_api("GET", f"/repos/{org}/{repo_name}", token)
+        if not existing.get("private"):
+            print(f"  [warn] Repo {org}/{repo_name} exists with private={existing.get('private')} (expected private=True).")
+        else:
+            print(f"  [ok] Private repo {org}/{repo_name} already exists.")
     except RuntimeError:
         gh_api(
             "POST",
@@ -103,31 +130,33 @@ def cmd_setup(providers: list[str], cases: list[str], token: str) -> None:
         print(f"\n==> Setting up isolated repo for provider: {provider}")
         ensure_repo(ORG, repo_name, token)
 
-        remote_url = f"https://x-access-token:{token}@github.com/{ORG}/{repo_name}.git"
+        remote_url = f"https://x-access-token@github.com/{ORG}/{repo_name}.git"
         print("  Pushing upstream/pilot/base -> main ...")
-        run_git(["push", "--force", remote_url, "refs/remotes/upstream/pilot/base:refs/heads/main"])
+        run_git(["push", "--force", remote_url, "refs/remotes/upstream/pilot/base:refs/heads/main"], token=token)
 
         for case_id in cases:
             branch = f"case-{case_id}"
             print(f"  Pushing upstream/pilot/{case_id} -> {branch} ...")
             run_git(
-                ["push", "--force", remote_url, f"refs/remotes/upstream/pilot/{case_id}:refs/heads/{branch}"]
+                ["push", "--force", remote_url, f"refs/remotes/upstream/pilot/{case_id}:refs/heads/{branch}"],
+                token=token,
             )
     print("\nSetup complete! Next: restrict each GitHub App to its own bench-<provider> repo, then run `open-prs`.")
 
 
 def cmd_open_prs(providers: list[str], cases: list[str], token: str, run_id: str) -> None:
+    validate_run_id(run_id)
     manifest = load_manifest()
     base_sha = run_git(["rev-parse", "upstream/pilot/base"])
 
     for provider in providers:
         repo_name = f"bench-{provider}"
+        remote_url = f"https://x-access-token@github.com/{ORG}/{repo_name}.git"
         print(f"\n==> Opening PRs in {ORG}/{repo_name}")
         for case_id in cases:
-            branch = f"case-{case_id}"
+            branch = f"case-{case_id}" if run_id == "run-01" else f"case-{case_id}-{run_id}"
             head_sha = run_git(["rev-parse", f"upstream/pilot/{case_id}"])
 
-            # Skip if already opened in this run_id
             already = any(
                 r["run_id"] == run_id and r["provider"] == provider and r["case_id"] == case_id
                 for r in manifest["runs"]
@@ -135,6 +164,12 @@ def cmd_open_prs(providers: list[str], cases: list[str], token: str, run_id: str
             if already:
                 print(f"  [skip] {provider} / case {case_id} already recorded in {run_id}")
                 continue
+
+            if run_id != "run-01":
+                run_git(
+                    ["push", "--force", remote_url, f"refs/remotes/upstream/pilot/{case_id}:refs/heads/{branch}"],
+                    token=token,
+                )
 
             title, body = read_case_metadata(case_id)
             pr = gh_api(
@@ -180,10 +215,13 @@ def main() -> None:
     if not token:
         sys.exit("Error: GITHUB_TOKEN environment variable is not set.")
 
-    if args.cmd == "setup":
-        cmd_setup(args.providers, args.cases, token)
-    elif args.cmd == "open-prs":
-        cmd_open_prs(args.providers, args.cases, token, args.run_id)
+    try:
+        if args.cmd == "setup":
+            cmd_setup(args.providers, args.cases, token)
+        elif args.cmd == "open-prs":
+            cmd_open_prs(args.providers, args.cases, token, args.run_id)
+    except ValueError as exc:
+        sys.exit(f"Error: {exc}")
 
 
 if __name__ == "__main__":
